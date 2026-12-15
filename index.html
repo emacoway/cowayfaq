@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self';">
+  <meta name="theme-color" content="#0095d9">
+  <title>Coway FAQ &amp; Trợ lý AI — Tra cứu nghiệp vụ cho Health Planner Coway Vina</title>
+  <meta name="description" content="Tra cứu nhanh 1.390 câu hỏi FAQ nghiệp vụ, bảng giá, chính sách, hồ sơ CCP, hoa hồng và hỏi Trợ lý AI dành cho đội ngũ Health Planner (HP) Coway Vina.">
+  <link rel="canonical" href="https://ducluong1990.github.io/cowayfaq/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Coway FAQ & Trợ lý AI — Hỗ trợ thông tin cho HP Coway Vina">
+  <meta property="og:description" content="Tra cứu FAQ, bảng giá, chính sách và hỏi Trợ lý AI chuyên sâu cho Health Planner Coway Vina.">
+  <meta property="og:image" content="https://ducluong1990.github.io/cowayvinahub/og-cover.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230095d9'/%3E%3Cstop offset='1' stop-color='%23006ba6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='26' fill='white' text-anchor='middle'%3ECW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="app-header" class="site-header"></header>
+  <div id="demoBanner" class="demo-banner" hidden></div>
+
+  <main class="main-wrap">
+    <!-- ========== GIỚI THIỆU ========== -->
+    <section class="hub-hero" aria-labelledby="hub-title">
+      <div>
+        <span class="gate-eyebrow">Coway Vina Knowledge Hub</span>
+        <h1 id="hub-title" class="gate-h1">FAQ &amp; <span>Trợ lý AI cho HP</span></h1>
+        <p class="text-muted">Tra cứu nhanh câu hỏi nghiệp vụ, bảng giá, chính sách, hồ sơ CCP, hoa hồng — hoặc nhắn câu hỏi cho Trợ lý AI để được phân tích và trả lời ngắn gọn từ FAQ &amp; website chính thức cowayvina.com.vn.</p>
+      </div>
+      <div class="gate-metrics desktop-only" id="metrics"></div>
+    </section>
+
+    <div class="mode-switch" role="tablist" aria-label="Chọn chế độ">
+      <button type="button" class="mode-btn active" data-mode="lookup" role="tab">⌕ Tra cứu FAQ</button>
+      <button type="button" class="mode-btn" data-mode="chat" role="tab">✦ Trợ lý AI</button>
+    </div>
+
+    <!-- ========== PHẦN 1: TRA CỨU ========== -->
+    <section id="paneLookup" aria-label="Tra cứu FAQ">
+      <div class="split-grid">
+        <aside class="card topic-col" aria-label="Chủ đề">
+          <div class="section-title">Chủ đề FAQ</div>
+          <div class="topic-list" id="topicList"></div>
+          <div class="section-title" style="margin-top:1rem">Mức độ ưu tiên</div>
+          <div class="chip-row" id="prioChips"></div>
+        </aside>
+
+        <div class="card">
+          <div class="search-wrap">
+            <span class="search-ico" aria-hidden="true">⌕</span>
+            <input id="q" class="form-control" type="search" autocomplete="off" enterkeyhint="search"
+                   placeholder="Gõ câu hỏi hoặc từ khóa: giá thuê Neo Plus, hồ sơ CCP, hoa hồng BSC…" aria-label="Tìm câu hỏi">
+          </div>
+
+          <div class="tab-bar" role="tablist" style="margin-top:0.85rem" id="lookupTabs">
+            <button type="button" class="tab-btn active" data-tab="faq">Câu hỏi FAQ <span id="faqCount"></span></button>
+            <button type="button" class="tab-btn" data-tab="tables">Bảng tra cứu nhanh</button>
+            <button type="button" class="tab-btn" data-tab="kb">Thông tin chính thức</button>
+          </div>
+
+          <div class="filter-row" id="faqFilters">
+            <select id="topicSel" class="form-control mobile-only" aria-label="Chủ đề"></select>
+            <select id="partSel" class="form-control" aria-label="Nhóm chủ đề"></select>
+            <select id="prioSel" class="form-control" aria-label="Mức độ ưu tiên">
+              <option value="">Mọi mức độ</option>
+              <option value="Bắt buộc thuộc lòng">Bắt buộc thuộc lòng</option>
+              <option value="Quan trọng">Quan trọng</option>
+              <option value="Tham khảo">Tham khảo</option>
+            </select>
+          </div>
+
+          <div class="result-meta" id="resultMeta" aria-live="polite"></div>
+          <div id="lookupBody"><div class="empty-state"><b>Đang tải dữ liệu…</b>Lần đầu có thể mất vài giây.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PHẦN 2: TRỢ LÝ AI ========== -->
+    <section id="paneChat" aria-label="Trợ lý AI" hidden>
+      <div class="chat-grid">
+        <div class="card chat-card">
+          <div class="chat-head">
+            <div class="chat-head-title">
+              <span class="bot-avatar">AI</span>
+              <div><b>Trợ lý FAQ Coway Vina</b><small>Phân tích câu hỏi · Tra FAQ · Website chính thức</small></div>
+            </div>
+            <div style="display:flex;gap:0.4rem;align-items:center">
+              <span id="modePill" class="mode-pill mode-local">Tìm kiếm thông minh</span>
+              <button type="button" class="btn btn-outline btn-sm" id="newChat" title="Bắt đầu cuộc trò chuyện mới">Làm mới</button>
+            </div>
+          </div>
+          <div class="chat-body" id="chatBody" aria-live="polite"></div>
+          <form class="chat-input" id="chatForm" autocomplete="off">
+            <textarea id="chatText" class="form-control" rows="1" enterkeyhint="send" placeholder="Nhập câu hỏi, VD: khách thuê cho bố mẹ ở quê cần giấy tờ gì?" aria-label="Câu hỏi"></textarea>
+            <button type="submit" class="btn btn-primary send-btn" id="sendBtn" aria-label="Gửi">Gửi</button>
+          </form>
+          <div class="disclaimer">Trợ lý trả lời từ bộ FAQ nội bộ &amp; website cowayvina.com.vn. Thông tin quan trọng (giá, chính sách) hãy đối chiếu HM / Call Center 1800 556 892.</div>
+        </div>
+
+        <aside class="chat-side">
+          <div class="card" style="margin-bottom:1rem">
+            <div class="section-title">Hỏi nhanh theo chủ đề</div>
+            <div class="side-list" id="sideSuggest"></div>
+          </div>
+          <div class="card">
+            <div class="section-title">Mẹo hỏi để có câu trả lời chuẩn</div>
+            <ul class="text-muted" style="padding-left:1.1rem;display:flex;flex-direction:column;gap:0.35rem">
+              <li>Nêu <b>dòng máy</b> (Neo Plus, Core, Storm…) và <b>hình thức</b> (thuê, trả góp, mua thẳng).</li>
+              <li>Nói rõ <b>loại khách</b>: cá nhân, doanh nghiệp, người nước ngoài, thuê cho bố mẹ…</li>
+              <li>Hỏi tiếp ngắn gọn được: “còn Storm thì sao?”, “trả góp thì sao?”.</li>
+              <li>Bấm vào <b>nguồn</b> dưới câu trả lời để mở FAQ hoặc trang website gốc.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mã truy cập (khi Admin bật bảo vệ dữ liệu nội bộ) -->
+  <div id="codeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="codeTitle">
+    <div class="modal-card">
+      <h3 id="codeTitle" class="card-title">Nhập mã truy cập HP</h3>
+      <p class="text-muted" style="margin-bottom:0.9rem">Dữ liệu FAQ nội bộ được bảo vệ. Vui lòng nhập mã truy cập do HM / Quản trị viên cung cấp.</p>
+      <form id="codeForm">
+        <div class="form-group"><input id="codeInput" class="form-control" type="password" autocomplete="off" placeholder="Mã truy cập" required></div>
+        <button class="btn btn-primary btn-block" type="submit">Vào tra cứu</button>
+      </form>
+    </div>
+  </div>
+
+  <footer id="app-footer" class="site-footer"></footer>
+  <div id="toast" class="toast-box" role="status"></div>
+
+  <!-- Thứ tự nạp: cấu hình -> bộ máy -> lõi -> dữ liệu đóng gói -> ứng dụng -->
+  <script src="js/config.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/core.js"></script>
+  <script src="data/faq-data.js" defer></script>
+  <script src="data/kb-data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
