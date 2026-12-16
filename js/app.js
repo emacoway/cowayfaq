@@ -80,7 +80,6 @@
     var b = $('demoBanner');
     var msg = '';
     if (res.source === 'draft') msg = 'Bạn đang xem BẢN NHÁP Admin trên máy này (chưa xuất bản). Mở trang Quản trị để xuất bản hoặc hủy bản nháp.';
-    else if (!C.hasServer()) msg = 'Chế độ cục bộ: dữ liệu đóng gói sẵn, Trợ lý trả lời bằng tìm kiếm thông minh. Dán link Google Apps Script vào js/config.js để bật AI Gemini & cập nhật trực tuyến.';
     else if (res.error) msg = 'Không kết nối được máy chủ (' + res.error + '). Đang dùng dữ liệu dự phòng.';
     b.hidden = !msg;
     b.textContent = msg;
