@@ -56,7 +56,7 @@ cowayfaq/
 Trang FAQ đã có nút **E-Learning ↗** trên menu. Để E-Learning có nút sang FAQ, sửa `common.js` của kho `cowayelearning`. Trong hàm `mountShell`, ngay sau dòng thêm mục `info`, chèn:
 
 ```js
-navItems.push({ id: 'faq', label: 'FAQ & Trợ lý AI', href: 'https://ducluong1990.github.io/cowayfaq/' });
+navItems.push({ id: 'faq', label: 'FAQ & Trợ lý AI', href: 'https://emacoway.github.io/cowayfaq/' });
 ```
 
 ## Nguồn dữ liệu ban đầu
