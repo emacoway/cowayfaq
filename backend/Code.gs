@@ -568,7 +568,7 @@ function crawlWebsite_() {
   var pages = [];
   for (var i = 0; i < urls.length; i += 10) {
     var batch = urls.slice(i, i + 10);
-    var res = UrlFetchApp.fetchAll(batch.map(function (u) { return { url: u, muteHttpExceptions: true, followRedirects: true, headers: { 'User-Agent': 'Mozilla/5.0 (CowayVinaFAQ-Bot; +https://ducluong1990.github.io/)' } }; }));
+    var res = UrlFetchApp.fetchAll(batch.map(function (u) { return { url: u, muteHttpExceptions: true, followRedirects: true, headers: { 'User-Agent': 'Mozilla/5.0 (CowayVinaFAQ-Bot; +https://emacoway.github.io/)' } }; }));
     res.forEach(function (r, k) {
       if (r.getResponseCode() !== 200) return;
       var html = r.getContentText('UTF-8');
