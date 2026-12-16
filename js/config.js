@@ -14,8 +14,8 @@ window.FAQ_CONFIG = {
   USE_BUNDLED_DATA: true,
 
   // 3. Liên kết với hệ sinh thái đào tạo
-  ELEARNING_URL: 'https://ducluong1990.github.io/cowayelearning/',
-  COWAY_HUB_URL: 'https://ducluong1990.github.io/cowayvinahub/',
+  ELEARNING_URL: 'https://emacoway.github.io/cowayelearning/',
+  COWAY_HUB_URL: 'https://emacoway.github.io/cowayvinahub/',
   OFFICIAL_SITE: 'https://cowayvina.com.vn/',
 
   // 4. Liên hệ hỗ trợ
