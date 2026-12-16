@@ -210,8 +210,9 @@
       document.body.appendChild(m);
     }
     if (footer) {
-      footer.innerHTML = '<p>Coway Vina FAQ &amp; Trợ lý AI • Người tạo &amp; Quản trị: ' + C.esc(CFG.CREATOR_NAME) + ' — ĐT/Zalo: ' + C.esc(CFG.SUPPORT_PHONE) +
-        ' — Email: ' + C.esc(CFG.CREATOR_EMAIL) + ' • <a href="' + C.esc(CFG.ELEARNING_URL) + '" target="_blank" rel="noopener">Coway E-Learning</a> • <a href="admin.html">Quản trị</a></p>';
+      footer.innerHTML = '<p>Coway Vina FAQ &amp; Trợ lý AI • Người tạo &amp; Quản trị: ' + C.esc(CFG.CREATOR_NAME) +
+        (CFG.SUPPORT_PHONE ? ' — ĐT/Zalo: ' + C.esc(CFG.SUPPORT_PHONE) : '') +
+        ' — Email: <a href="mailto:' + C.esc(CFG.CREATOR_EMAIL) + '">' + C.esc(CFG.CREATOR_EMAIL) + '</a> • <a href="' + C.esc(CFG.ELEARNING_URL) + '" target="_blank" rel="noopener">Coway E-Learning</a> • <a href="admin.html">Quản trị</a></p>';
     }
   };
 
