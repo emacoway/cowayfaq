@@ -20,10 +20,10 @@ window.FAQ_CONFIG = {
 
   // 4. Liên hệ hỗ trợ
   HOTLINE_CSKH: '1800 556 892',
-  SUPPORT_PHONE: '0966545091',
-  SUPPORT_ZALO: 'https://zalo.me/0966545091',
-  CREATOR_NAME: 'Nguyễn Đức Lương',
-  CREATOR_EMAIL: 'luongnd@cowayvina.com.vn',
+  SUPPORT_PHONE: '',
+  SUPPORT_ZALO: '',
+  CREATOR_NAME: 'EMA Tean',
+  CREATOR_EMAIL: 'edu_infor@cowayvina.com.vn',
 
   // 5. Tài khoản Admin cho CHẾ ĐỘ CỤC BỘ (khi chưa có Apps Script).
   //    Mặc định: admin / Coway@2026 (băm SHA-256 "admin::Coway@2026"). Khi đã có Apps Script,
